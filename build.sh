@@ -33,6 +33,7 @@ echo "5. 启动Docker容器..."
 docker run -d -it --restart=always \
   --network app-network \
   -p 127.0.0.1:9090:9090 \
+  -p 172.18.0.1:9090:9090 \
   -v /home/blog/config:/blog/config \
   -v /home/blog/logs:/blog/logs \
   --name blog \
