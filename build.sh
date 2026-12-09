@@ -32,7 +32,6 @@ fi
 echo "5. 启动Docker容器..."
 docker run -d -it --restart=always \
   --network app-network \
-  --ip 172.18.0.7 \
   -p 127.0.0.1:9090:9090 \
   -v /home/blog/config:/blog/config \
   -v /home/blog/logs:/blog/logs \
