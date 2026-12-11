@@ -128,6 +128,17 @@ public class BlogServiceImpl implements BlogService {
     }
 
     @Override
+    public List<Article> recentPublishedArticlesForFeed() {
+        LambdaQueryWrapper<Article> wrapper = new LambdaQueryWrapper<>();
+        wrapper.eq(Article::getStatus, "1")
+                .select(Article::getId, Article::getTitle, Article::getSummary, Article::getCreateTime)
+                // 同一创建时间按 ID 倒序，保证前 20 条的顺序稳定。
+                .orderByDesc(Article::getCreateTime, Article::getId)
+                .last("LIMIT 20");
+        return articleMapper.selectList(wrapper);
+    }
+
+    @Override
     public ArticleVO articleDetail(Long id) {
         Article article = articleMapper.selectById(id);
         if (article == null || !"1".equals(article.getStatus())) {

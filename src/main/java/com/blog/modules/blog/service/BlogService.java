@@ -1,6 +1,7 @@
 package com.blog.modules.blog.service;
 
 import com.blog.common.domain.vo.PageVO;
+import com.blog.modules.article.domain.entity.Article;
 import com.blog.modules.article.domain.vo.ArticleVO;
 import com.blog.modules.blog.domain.dto.BlogArticleQueryDTO;
 import com.blog.modules.blogconfig.domain.entity.BlogConfig;
@@ -23,6 +24,11 @@ public interface BlogService {
      * 已发布文章列表（分页）
      */
     PageVO<ArticleVO> articles(BlogArticleQueryDTO dto);
+
+    /**
+     * 查询 RSS 订阅所需的最近 20 篇已发布文章
+     */
+    List<Article> recentPublishedArticlesForFeed();
 
     /**
      * 文章详情（含浏览量+1）
